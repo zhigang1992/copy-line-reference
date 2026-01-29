@@ -1,16 +1,30 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
 
-function generateReference(editor: vscode.TextEditor): string | null {
+function generateReference(editor: vscode.TextEditor): { reference: string | null; error?: string } {
     const document = editor.document;
     const selection = editor.selection;
-    const workspaceFolder = vscode.workspace.getWorkspaceFolder(document.uri);
     
-    if (!workspaceFolder) {
-        return null;
+    // Guard against untitled documents
+    if (document.isUntitled) {
+        return { reference: null, error: 'Cannot reference unsaved files' };
     }
 
-    const relativePath = path.relative(workspaceFolder.uri.fsPath, document.fileName);
+    // Read configuration to determine path format
+    const useAbsolutePath = vscode.workspace.getConfiguration('copyLineReference').get<boolean>('useAbsolutePath', false);
+    
+    // Generate path based on configuration
+    let filePath: string;
+    if (useAbsolutePath) {
+        filePath = document.uri.fsPath;
+    } else {
+        // Relative path mode requires workspace
+        const workspaceFolder = vscode.workspace.getWorkspaceFolder(document.uri);
+        if (!workspaceFolder) {
+            return { reference: null, error: 'File is not in a workspace' };
+        }
+        filePath = path.relative(workspaceFolder.uri.fsPath, document.fileName);
+    }
     
     // Only include line numbers if there's actual text selected
     if (!selection.isEmpty) {
@@ -18,14 +32,14 @@ function generateReference(editor: vscode.TextEditor): string | null {
         let endLine = selection.end.line + 1;
         
         if (startLine === endLine) {
-            return `@${relativePath}#L${startLine}`;
+            return { reference: `@${filePath}#L${startLine}` };
         } else {
-            return `@${relativePath}#L${startLine}-${endLine}`;
+            return { reference: `@${filePath}#L${startLine}-${endLine}` };
         }
     }
     
     // No text selected - return file path only
-    return `@${relativePath}`;
+    return { reference: `@${filePath}` };
 }
 
 function findSideTarget(): { editor?: vscode.TextEditor, terminal?: vscode.Terminal } {
@@ -106,14 +120,14 @@ export function activate(context: vscode.ExtensionContext) {
             return;
         }
 
-        const reference = generateReference(editor);
-        if (!reference) {
-            vscode.window.showWarningMessage('File is not in a workspace');
+        const result = generateReference(editor);
+        if (!result.reference) {
+            vscode.window.showWarningMessage(result.error || 'Cannot generate reference for this file');
             return;
         }
 
-        vscode.env.clipboard.writeText(reference);
-        vscode.window.showInformationMessage(`Copied: ${reference}`);
+        vscode.env.clipboard.writeText(result.reference);
+        vscode.window.showInformationMessage(`Copied: ${result.reference}`);
     });
 
     const insertDisposable = vscode.commands.registerCommand('copyLineReference.insertReferenceToSide', () => {
@@ -123,9 +137,9 @@ export function activate(context: vscode.ExtensionContext) {
             return;
         }
 
-        const reference = generateReference(editor);
-        if (!reference) {
-            vscode.window.showWarningMessage('File is not in a workspace');
+        const result = generateReference(editor);
+        if (!result.reference) {
+            vscode.window.showWarningMessage(result.error || 'Cannot generate reference for this file');
             return;
         }
 
@@ -133,7 +147,7 @@ export function activate(context: vscode.ExtensionContext) {
         
         if (target.editor) {
             // Insert into side editor with smart logic
-            const insertion = getSmartInsertionText(target.editor, reference);
+            const insertion = getSmartInsertionText(target.editor, result.reference);
             
             target.editor.edit(editBuilder => {
                 if (insertion.newPosition) {
@@ -149,12 +163,12 @@ export function activate(context: vscode.ExtensionContext) {
                     );
                     target.editor!.selection = new vscode.Selection(newCursorPos, newCursorPos);
                 }
-                vscode.window.showInformationMessage(`Inserted: ${reference}`);
+                vscode.window.showInformationMessage(`Inserted: ${result.reference}`);
             });
         } else if (target.terminal) {
             // Insert into active terminal (simple append with space)
-            target.terminal.sendText(reference + ' ', false);
-            vscode.window.showInformationMessage(`Sent to terminal: ${reference}`);
+            target.terminal.sendText(result.reference + ' ', false);
+            vscode.window.showInformationMessage(`Sent to terminal: ${result.reference}`);
         } else {
             vscode.window.showWarningMessage('No side editor or active terminal found. Split the editor or open a terminal.');
             return;

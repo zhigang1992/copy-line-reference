@@ -2,7 +2,7 @@
   "name": "copy-line-reference",
   "displayName": "Copy Line Reference",
   "description": "Copy reference to selected lines of code with a hotkey",
-  "version": "0.0.5",
+  "version": "0.0.7",
   "publisher": "reily",
   "repository": {
     "type": "git",
@@ -17,6 +17,17 @@
   "activationEvents": [],
   "main": "./out/extension.js",
   "contributes": {
+    "configuration": {
+      "title": "Copy Line Reference",
+      "properties": {
+        "copyLineReference.useAbsolutePath": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use absolute path instead of relative path for file references. When enabled, references will include the complete file system path.",
+          "scope": "resource"
+        }
+      }
+    },
     "commands": [
       {
         "command": "copyLineReference.copyReference",
