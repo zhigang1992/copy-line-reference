@@ -2,7 +2,7 @@
   "name": "quick-line-ref",
   "displayName": "Quick Line Ref",
   "description": "Copy and insert code line references (@file#L15) into side editors or terminals with a hotkey",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "ShawnYang",
   "license": "MIT",
   "icon": "images/icon.png",
@@ -33,7 +33,7 @@
     "configuration": {
       "title": "Quick Line Ref",
       "properties": {
-        "copyLineReference.useAbsolutePath": {
+        "quickLineRef.useAbsolutePath": {
           "type": "boolean",
           "default": false,
           "description": "Use absolute path instead of relative path for file references. When enabled, references will include the complete file system path.",
@@ -43,23 +43,23 @@
     },
     "commands": [
       {
-        "command": "copyLineReference.copyReference",
+        "command": "quickLineRef.copyReference",
         "title": "Copy Line Reference"
       },
       {
-        "command": "copyLineReference.insertReferenceToSide",
+        "command": "quickLineRef.insertReferenceToSide",
         "title": "Insert Line Reference to Side Editor"
       }
     ],
     "keybindings": [
       {
-        "command": "copyLineReference.copyReference",
+        "command": "quickLineRef.copyReference",
         "key": "ctrl+alt+r",
         "mac": "cmd+alt+r",
         "when": "editorTextFocus"
       },
       {
-        "command": "copyLineReference.insertReferenceToSide",
+        "command": "quickLineRef.insertReferenceToSide",
         "key": "ctrl+alt+i",
         "mac": "cmd+alt+i",
         "when": "editorTextFocus"

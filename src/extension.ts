@@ -11,7 +11,7 @@ function generateReference(editor: vscode.TextEditor): { reference: string | nul
     }
 
     // Read configuration to determine path format
-    const useAbsolutePath = vscode.workspace.getConfiguration('copyLineReference').get<boolean>('useAbsolutePath', false);
+    const useAbsolutePath = vscode.workspace.getConfiguration('quickLineRef').get<boolean>('useAbsolutePath', false);
     
     // Generate path based on configuration
     let filePath: string;
@@ -113,7 +113,7 @@ function getSmartInsertionText(editor: vscode.TextEditor, reference: string): { 
 }
 
 export function activate(context: vscode.ExtensionContext) {
-    const copyDisposable = vscode.commands.registerCommand('copyLineReference.copyReference', () => {
+    const copyDisposable = vscode.commands.registerCommand('quickLineRef.copyReference', () => {
         const editor = vscode.window.activeTextEditor;
         if (!editor) {
             vscode.window.showWarningMessage('No active editor found');
@@ -130,7 +130,7 @@ export function activate(context: vscode.ExtensionContext) {
         vscode.window.showInformationMessage(`Copied: ${result.reference}`);
     });
 
-    const insertDisposable = vscode.commands.registerCommand('copyLineReference.insertReferenceToSide', () => {
+    const insertDisposable = vscode.commands.registerCommand('quickLineRef.insertReferenceToSide', () => {
         const editor = vscode.window.activeTextEditor;
         if (!editor) {
             vscode.window.showWarningMessage('No active editor found');
