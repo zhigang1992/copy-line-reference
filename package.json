@@ -8,11 +8,11 @@
   "icon": "images/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yangxiang92/copy-line-reference"
+    "url": "https://github.com/yangxiang92/vscode-quick-line-ref"
   },
-  "homepage": "https://github.com/yangxiang92/copy-line-reference#readme",
+  "homepage": "https://github.com/yangxiang92/vscode-quick-line-ref#readme",
   "bugs": {
-    "url": "https://github.com/yangxiang92/copy-line-reference/issues"
+    "url": "https://github.com/yangxiang92/vscode-quick-line-ref/issues"
   },
   "engines": {
     "vscode": "^1.74.0"
