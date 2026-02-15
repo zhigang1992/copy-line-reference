@@ -1,12 +1,18 @@
 {
-  "name": "copy-line-reference",
-  "displayName": "Copy Line Reference",
-  "description": "Copy reference to selected lines of code with a hotkey",
-  "version": "0.0.7",
-  "publisher": "reily",
+  "name": "quick-line-ref",
+  "displayName": "Quick Line Ref",
+  "description": "Copy and insert code line references (@file#L15) into side editors or terminals with a hotkey",
+  "version": "1.0.0",
+  "publisher": "ShawnYang",
+  "license": "MIT",
+  "icon": "images/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/zhigang1992/copy-line-reference"
+    "url": "https://github.com/yangxiang92/copy-line-reference"
+  },
+  "homepage": "https://github.com/yangxiang92/copy-line-reference#readme",
+  "bugs": {
+    "url": "https://github.com/yangxiang92/copy-line-reference/issues"
   },
   "engines": {
     "vscode": "^1.74.0"
@@ -14,11 +20,18 @@
   "categories": [
     "Other"
   ],
+  "keywords": [
+    "line reference",
+    "copy reference",
+    "code reference",
+    "file reference",
+    "insert reference"
+  ],
   "activationEvents": [],
   "main": "./out/extension.js",
   "contributes": {
     "configuration": {
-      "title": "Copy Line Reference",
+      "title": "Quick Line Ref",
       "properties": {
         "copyLineReference.useAbsolutePath": {
           "type": "boolean",

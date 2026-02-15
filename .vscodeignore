@@ -5,3 +5,7 @@ src/**
 tsconfig.json
 **/*.map
 **/*.ts
+CLAUDE.md
+AGENTS.md
+.sisyphus/**
+*.vsix
